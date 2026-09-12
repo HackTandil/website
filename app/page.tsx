@@ -226,12 +226,13 @@ export default function Page() {
 					</div>
 					<div className="mt-10 border border-border bg-card p-2 sm:p-3">
 						<iframe
-							src="https://luma.com/embed/event/evt-8cRmZFracgvDkYc/simple"
-							title="Próximo evento de HackTandil"
+							src="https://luma.com/embed/calendar/cal-NrV1d639z7PDeXT/events"
+							title="Calendario de eventos de HackTandil"
 							className="h-[450px] w-full"
+							width={600}
+							height={450}
 							frameBorder="0"
 							style={{ border: "1px solid #bfcbda88", borderRadius: 4 }}
-							allow="fullscreen; payment"
 							allowFullScreen
 							aria-hidden="false"
 							tabIndex={0}
@@ -246,49 +247,6 @@ export default function Page() {
 						>
 							Ver Calendario Completo en Luma →
 						</a>
-					</div>
-				</div>
-			</section>
-
-			{/* TANDIL BUILDER CULTURE */}
-			<section
-				id="tandil-context"
-				className="border-t border-border px-6 py-24 sm:py-32 bg-card/10"
-				aria-labelledby="tandil-context-title"
-			>
-				<div className="mx-auto max-w-5xl">
-					<div className="flex items-baseline justify-between">
-						<h2
-							id="tandil-context-title"
-							className="font-mono text-2xl font-semibold tracking-tight sm:text-4xl"
-						>
-							CULTURA BUILDER // TANDIL
-						</h2>
-						<span className="font-mono text-[11px] tracking-[0.3em] text-foreground/55">
-							CONTEXTO // 04
-						</span>
-					</div>
-					<div className="mt-8 grid gap-8 md:grid-cols-2">
-						<div>
-							<h3 className="font-sans text-xl font-bold text-foreground">
-								Desarrollo de Software en las Sierras
-							</h3>
-							<p className="mt-3 text-sm leading-relaxed text-foreground/80">
-								Tandil cuenta con una vibrante comunidad de desarrolladores,
-								diseñadores e ingenieros de software que eligen construir
-								tecnología de alto impacto y productos digitales globales.
-							</p>
-						</div>
-						<div>
-							<h3 className="font-sans text-xl font-bold text-foreground">
-								Comunidad Abierta y Descentralizada
-							</h3>
-							<p className="mt-3 text-sm leading-relaxed text-foreground/80">
-								HackTandil aporta el espacio neutral y comunitario donde
-								convergen las nuevas generaciones de builders para compartir
-								ideas, código y aprendizajes de forma abierta.
-							</p>
-						</div>
 					</div>
 				</div>
 			</section>
