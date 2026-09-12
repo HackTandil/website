@@ -208,23 +208,13 @@ export default function Page() {
 							id="events-title"
 							className="font-mono text-2xl font-semibold tracking-tight sm:text-4xl"
 						>
-							PRÓXIMOS EVENTOS & HACKATHONS
+							PRÓXIMOS EVENTOS
 						</h2>
 						<span className="font-mono text-[11px] tracking-[0.3em] text-foreground/55">
 							AGENDA // 03
 						</span>
 					</div>
-					<div className="mt-4 max-w-2xl font-sans text-sm text-foreground/75">
-						<h3 className="font-semibold text-foreground">
-							Encuentros Presenciales, Charlas Técnicas y Talleres
-						</h3>
-						<p className="mt-1">
-							Reuniones periódicas para programadores, fundadores y entusiastas
-							de la tecnología en Tandil. Registrate gratis en cada fecha para
-							reservar tu lugar.
-						</p>
-					</div>
-					<div className="mt-10 border border-border bg-card p-2 sm:p-3">
+					<div className="mt-12 border border-border bg-card p-2 sm:p-3">
 						<iframe
 							src="https://luma.com/embed/calendar/cal-NrV1d639z7PDeXT/events"
 							title="Calendario de eventos de HackTandil"
