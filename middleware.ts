@@ -7,7 +7,7 @@ const MARKDOWN_CONTENT: Record<string, string> = {
 > Creamos la capa social para los que hacen tecnología en Tandil.
 
 ## Misión y Manifiesto
-HackTandil es el punto de encuentro de desarrolladores, investigadores, emprendedores y estudiantes en el corazón del polo tecnológico de Tandil, Buenos Aires, Argentina.
+HackTandil es el punto de encuentro independiente de desarrolladores, investigadores, emprendedores y estudiantes en Tandil, Buenos Aires, Argentina.
 
 ### Principios Fundamentales
 1. **Semillero de Talento**: Tandil es un semillero de talento informático de clase mundial que necesita un espacio común de convergencia.

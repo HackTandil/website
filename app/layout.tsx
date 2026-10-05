@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 
 const title = "HackTandil // Comunidad Tecnológica de Tandil";
 const description =
-	"HackTandil es la comunidad de desarrolladores y creadores de software de Tandil. Eventos, hackathons, charlas técnicas y networking en Tandil, Argentina.";
+	"HackTandil es la comunidad independiente de desarrolladores y creadores de software en Tandil, Argentina. Eventos, hackathons, charlas técnicas y networking.";
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
@@ -65,8 +65,7 @@ export const metadata: Metadata = {
 		url: SITE_URL,
 		siteName: "HackTandil",
 		title: "HACKTANDIL - Comunidad Tech de Tandil",
-		description:
-			"Conectá con la comunidad tecnológica de Tandil. Eventos, charlas, networking y más. Software, innovación y desarrollo en el Cluster Tecnológico Tandil.",
+		description,
 		locale: "es_AR",
 		images: [
 			{
@@ -80,8 +79,7 @@ export const metadata: Metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: "HACKTANDIL - Comunidad Tech de Tandil",
-		description:
-			"Conectá con la comunidad tecnológica de Tandil. Eventos, charlas, networking y más. Software, innovación y desarrollo en el Cluster Tecnológico Tandil.",
+		description,
 		site: "@hacktandil",
 		creator: "@hacktandil",
 		images: ["/social/og.png"],
@@ -117,8 +115,7 @@ const organizationJsonLd = {
 	url: SITE_URL,
 	logo: `${SITE_URL}/logo.svg`,
 	image: `${SITE_URL}/social/og.png`,
-	description:
-		"Hacktandil es la comunidad tecnológica y polo de innovación de software en Tandil, Buenos Aires, Argentina. Conectamos desarrolladores, ingenieros de IA, estudiantes y fundadores.",
+	description,
 	email: "contacto@hacktandil.org",
 	foundingDate: "2024",
 	address: {
@@ -174,7 +171,7 @@ const websiteJsonLd = {
 	name: "Hacktandil",
 	url: SITE_URL,
 	description:
-		"Portal de la comunidad tecnológica de Tandil - Eventos, networking, hackathons y desarrollo de software",
+		"Portal de la comunidad independiente de desarrolladores y creadores de software en Tandil - Eventos, networking y hackathons.",
 	inLanguage: "es",
 	publisher: {
 		"@id": `${SITE_URL}/#organization`,
