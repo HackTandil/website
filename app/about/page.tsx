@@ -213,7 +213,7 @@ export default function AboutPage() {
 						</p>
 						<div className="mt-6 grid gap-4 sm:grid-cols-2 font-mono text-xs">
 							<div className="border border-border p-4 bg-card/20">
-								<span className="text-[var(--hud)]">CURSOR COMMUNITY</span>
+								<span className="text-[var(--hud)]">SPACEXSI COMMUNITY</span>
 								<p className="mt-2 font-sans text-sm text-foreground/80">
 									Colaborador en eventos de desarrollo asistido por IA.
 								</p>

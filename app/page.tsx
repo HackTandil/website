@@ -1,18 +1,43 @@
+import { PartnersCarousel, type Partner } from "@/components/partners-carousel";
 import { SurveillanceHero } from "@/components/surveillance-hero";
 import Link from "next/link";
 
-const PARTNERS = [
+const PARTNERS: Partner[] = [
 	{
-		name: "Cursor Community",
-		logo: "/assets/partners/CURSOR.svg",
-		href: "https://cursor.com",
+		name: "SpaceXSI Community",
+		logo: "/assets/partners/SPACEXSI.svg",
+		href: "https://spacexsi.com",
 		category: "AI Developer Tooling & Event Collaborator",
 	},
 	{
 		name: "Relaw",
 		logo: "/assets/partners/RELAW.png",
 		href: "https://relaw.io",
-		category: "Legal Tech & Event Sponsor",
+		category: "Legal Tech & Co-Organizer",
+	},
+	{
+		name: "Picante",
+		logo: "/assets/partners/PICANTE.svg",
+		href: "https://picante.fund",
+		category: "Venture Fund & Co-Organizer",
+	},
+	{
+		name: "Paisanos",
+		logo: "/assets/partners/PAISANOS.svg",
+		href: "https://paisanos.io",
+		category: "Product Studio & Co-Organizer",
+	},
+	{
+		name: "Geonosis",
+		logo: "/assets/partners/GEONOSIS.svg",
+		href: "https://geonosisgroup.com",
+		category: "Technology Group & Co-Organizer",
+	},
+	{
+		name: "Fardo",
+		logo: "/assets/partners/FARDO.svg",
+		href: "https://heyfardo.com",
+		category: "Co-Organizer & Community Partner",
 	},
 	{
 		name: "Nodo Serrano",
@@ -24,13 +49,31 @@ const PARTNERS = [
 		name: "The Red Guild",
 		logo: "/assets/partners/THE RED GUILD.svg",
 		href: "https://theredguild.org",
-		category: "Cybersecurity Guild & Research Collective",
+		category: "Cybersecurity Guild & Sponsor",
 	},
 	{
 		name: "Cluster Tecnológico Tandil",
 		logo: "/assets/partners/CLUSTER TANDIL.png",
 		href: "https://www.clustertecnologicotandil.org.ar/",
 		category: "Regional Tech Cluster & Institutional Partner",
+	},
+	{
+		name: "Payoneer",
+		logo: "/assets/partners/PAYONEER.svg",
+		href: "https://www.payoneer.com",
+		category: "Global Payments & Sponsor",
+	},
+	{
+		name: "Grupo Rotonda",
+		logo: "/assets/partners/GRUPO ROTONDA.svg",
+		href: "https://gruporotonda.com.ar",
+		category: "Ecosystem Sponsor",
+	},
+	{
+		name: "Tandil 2050",
+		logo: "/assets/partners/TANDIL 2050.png",
+		category: "Ecosystem Sponsor",
+		invert: true,
 	},
 ];
 
@@ -158,41 +201,7 @@ export default function Page() {
 						para potenciar el desarrollo de software y la inteligencia
 						artificial en Tandil.
 					</p>
-					<ul className="mt-12 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-3">
-						{PARTNERS.map((p, i) => (
-							<li key={p.name} className="bg-background">
-								<a
-									href={p.href}
-									target="_blank"
-									rel="noreferrer"
-									className="group relative flex h-48 flex-col items-center justify-center gap-4 bg-card/20 p-6 transition-colors hover:bg-card/60"
-								>
-									<span className="absolute left-4 top-4 font-mono text-[10px] tracking-[0.3em] text-foreground/55">
-										{String(i + 1).padStart(2, "0")}
-									</span>
-									<span className="absolute right-4 top-4 font-mono text-[10px] tracking-[0.3em] text-[var(--hud)] opacity-0 transition-opacity group-hover:opacity-100">
-										VISIT ↗
-									</span>
-									<span className="flex h-14 items-center justify-center">
-										{/* eslint-disable-next-line @next/next/no-img-element */}
-										<img
-											src={p.logo}
-											alt={`${p.name} logo`}
-											className="h-full w-auto max-w-[180px] object-contain opacity-75 transition-opacity group-hover:opacity-100"
-										/>
-									</span>
-									<div className="text-center">
-										<h3 className="font-mono text-[11px] font-semibold tracking-[0.2em] text-foreground/85 transition-colors group-hover:text-foreground">
-											{p.name.toUpperCase()}
-										</h3>
-										<p className="mt-1 text-[10px] text-foreground/50 line-clamp-1">
-											{p.category}
-										</p>
-									</div>
-								</a>
-							</li>
-						))}
-					</ul>
+					<PartnersCarousel partners={PARTNERS} />
 				</div>
 			</section>
 
