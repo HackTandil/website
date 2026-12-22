@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type Partner = {
 	name: string;
@@ -71,9 +71,25 @@ function PartnerCard({
 }
 
 export function PartnersCarousel({ partners }: { partners: Partner[] }) {
-	const scrollRef = useRef<HTMLDivElement>(null);
+	const trackRef = useRef<HTMLUListElement>(null);
+	const offsetRef = useRef(0);
+	const targetOffsetRef = useRef<number | null>(null);
 	const hoveredRef = useRef(false);
 	const [paused, setPaused] = useState(false);
+
+	const wrapOffset = useCallback((value: number) => {
+		const track = trackRef.current;
+		if (!track) return value;
+		const half = track.scrollWidth / 2;
+		if (half <= 0) return 0;
+		return ((value % half) + half) % half;
+	}, []);
+
+	const applyTransform = useCallback((value: number) => {
+		const track = trackRef.current;
+		if (!track) return;
+		track.style.transform = `translate3d(${-value}px, 0, 0)`;
+	}, []);
 
 	useEffect(() => {
 		const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -83,24 +99,26 @@ export function PartnersCarousel({ partners }: { partners: Partner[] }) {
 	}, []);
 
 	useEffect(() => {
-		if (paused) return;
-		const el = scrollRef.current;
-		if (!el) return;
-
 		let frameId = 0;
 		let lastTime = performance.now();
 		const speedPxPerSec = 55;
 
 		const tick = (now: number) => {
-			const dt = (now - lastTime) / 1000;
+			const dt = Math.min((now - lastTime) / 1000, 0.05);
 			lastTime = now;
 
-			if (!hoveredRef.current && el) {
-				el.scrollLeft += speedPxPerSec * dt;
-				const half = el.scrollWidth / 2;
-				if (half > 0 && el.scrollLeft >= half) {
-					el.scrollLeft -= half;
+			if (targetOffsetRef.current !== null) {
+				const diff = targetOffsetRef.current - offsetRef.current;
+				if (Math.abs(diff) < 0.5) {
+					offsetRef.current = wrapOffset(targetOffsetRef.current);
+					targetOffsetRef.current = null;
+				} else {
+					offsetRef.current += diff * Math.min(1, dt * 12);
 				}
+				applyTransform(wrapOffset(offsetRef.current));
+			} else if (!paused && !hoveredRef.current) {
+				offsetRef.current = wrapOffset(offsetRef.current + speedPxPerSec * dt);
+				applyTransform(offsetRef.current);
 			}
 
 			frameId = requestAnimationFrame(tick);
@@ -108,24 +126,24 @@ export function PartnersCarousel({ partners }: { partners: Partner[] }) {
 
 		frameId = requestAnimationFrame(tick);
 		return () => cancelAnimationFrame(frameId);
-	}, [paused]);
+	}, [paused, applyTransform, wrapOffset]);
 
 	const step = (direction: -1 | 1) => {
-		const el = scrollRef.current;
-		if (!el) return;
 		const cardWidth = window.innerWidth >= 640 ? 300 : 260;
-		const half = el.scrollWidth / 2;
+		const base =
+			targetOffsetRef.current !== null
+				? targetOffsetRef.current
+				: offsetRef.current;
+		targetOffsetRef.current = base + direction * cardWidth;
+	};
 
-		if (direction === -1 && el.scrollLeft <= 1 && half > 0) {
-			el.scrollLeft = half;
-		} else if (direction === 1 && half > 0 && el.scrollLeft >= half) {
-			el.scrollLeft -= half;
+	const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+		if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 0) {
+			e.preventDefault();
+			targetOffsetRef.current = null;
+			offsetRef.current = wrapOffset(offsetRef.current + e.deltaX);
+			applyTransform(offsetRef.current);
 		}
-
-		el.scrollBy({
-			left: direction * cardWidth,
-			behavior: "smooth",
-		});
 	};
 
 	return (
@@ -170,7 +188,8 @@ export function PartnersCarousel({ partners }: { partners: Partner[] }) {
 
 			{/* Carousel viewport */}
 			<div
-				className="relative border border-border bg-background"
+				className="relative overflow-hidden border border-border bg-background"
+				onWheel={handleWheel}
 				onMouseEnter={() => {
 					hoveredRef.current = true;
 				}}
@@ -193,24 +212,19 @@ export function PartnersCarousel({ partners }: { partners: Partner[] }) {
 					className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-background to-transparent sm:w-16"
 				/>
 
-				<div
-					ref={scrollRef}
-					className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-				>
-					<ul className="flex w-max">
-						{partners.map((p, i) => (
-							<PartnerCard key={p.name} partner={p} index={i} />
-						))}
-						{partners.map((p, i) => (
-							<PartnerCard
-								key={`${p.name}-dup`}
-								partner={p}
-								index={i}
-								ariaHidden
-							/>
-						))}
-					</ul>
-				</div>
+				<ul ref={trackRef} className="flex w-max will-change-transform">
+					{partners.map((p, i) => (
+						<PartnerCard key={p.name} partner={p} index={i} />
+					))}
+					{partners.map((p, i) => (
+						<PartnerCard
+							key={`${p.name}-dup`}
+							partner={p}
+							index={i}
+							ariaHidden
+						/>
+					))}
+				</ul>
 			</div>
 		</div>
 	);
